@@ -1,0 +1,13 @@
+# Generated workflow artifacts
+output/wechat/*
+!output/wechat/.gitkeep
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
