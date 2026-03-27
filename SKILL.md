@@ -1,9 +1,18 @@
 ---
 name: local-wechat-publisher-public
-description: Local WeChat publishing workflow for turning Markdown into WeChat-safe editorial HTML with optional cover generation, inline image planning, inline image injection, preview JSON, and draft creation. Use when the user asks for WeChat article HTML, magazine-style WeChat layout, cover + inline illustrations, preview-only workflow, draft-box creation without formal publishing, or a local/offline-first WeChat publishing flow instead of a hosted API-only mode.
+description: Claude Code skill for a local-first WeChat publishing workflow. Use when Claude needs to help turn Markdown into WeChat-safe editorial HTML, generate image-planning prompts, inject inline images, build preview JSON, or optionally create a WeChat draft through an external md2wechat CLI instead of a hosted API-only path.
 ---
 
 # Local WeChat Publisher
+
+This repository is a **Claude skill**, not a standalone application.
+
+Its role is to provide:
+- workflow instructions for Claude
+- prompt templates for HTML and image planning
+- local helper scripts for archive / preview / injection steps
+
+It may rely on an **external `md2wechat` CLI** for WeChat-specific actions such as image upload, cover generation, and draft creation.
 
 Default goal: **generate previewable HTML / draft preview first, then create a draft only when explicitly requested; do not formally publish.**
 
@@ -17,11 +26,11 @@ Default goal: **generate previewable HTML / draft preview first, then create a d
    - create a draft-box draft
 3. **Do not formally publish**.
 4. Keep outputs in a dedicated publish directory such as `output/wechat/`.
-5. Reuse a stable local toolchain where possible:
-   - a main workflow script for HTML / preview / draft handling
-   - a prompt template for magazine-style WeChat HTML
-   - a prompt template for image planning
-   - an inline image injection script
+5. Keep the role split clear:
+   - this skill defines the workflow
+   - prompt templates guide the model output
+   - local scripts handle archive / JSON / injection tasks
+   - `md2wechat` CLI handles WeChat-specific execution when needed
 
 ## Recommended file layout
 
@@ -32,6 +41,17 @@ Use any equivalent layout, but keep roles clear:
 - `prompts/magazine_local_prompt.txt`
 - `prompts/image_prompt_agent.txt`
 - `output/wechat/`
+
+## How to explain this skill to users
+
+If the user seems confused, clarify the distinction like this:
+
+- **This repo** = workflow layer
+- **Claude / Claude Code** = orchestrator
+- **User's own model** = generates HTML from prompts
+- **External `md2wechat` CLI** = executes WeChat-side actions when needed
+
+Do not imply that this repository alone is a complete one-click publishing product.
 
 ## Standard flow
 
